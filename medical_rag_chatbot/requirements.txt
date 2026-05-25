@@ -1,0 +1,12 @@
+streamlit
+langchain
+langchain-groq
+langchain-community
+langchain-huggingface
+faiss-cpu
+python-dotenv
+sentence-transformers
+xmltodict
+tiktoken
+arxiv
+wikipedia
