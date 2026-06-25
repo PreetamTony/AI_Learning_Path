@@ -1,0 +1,18 @@
+# Ignore Python environment files
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore editor metadata
+.vscode/
+.idea/
+
+# Ignore OS files
+.DS_Store
+
+# Ignore generated outputs
+analysis_output.json
+groq_conversation.txt

@@ -1,0 +1,16 @@
+Subject: New Feature Request for Customer Portal
+
+Hello team,
+
+We need to extend the customer portal so that registered users can track their support tickets end to end. The portal must allow customers to create tickets, view ticket status, and receive email updates when the status changes. We also want to let users attach screenshots and choose priority levels.
+
+Important points:
+- A user should be able to search tickets by ticket ID, status, and priority.
+- Support staff should be able to filter tickets by customer, priority, or date.
+- The solution must work on desktop and mobile screens.
+- We need analytics to report ticket volumes by status and priority.
+
+Please let me know if you need any more details.
+
+Regards,
+Client
