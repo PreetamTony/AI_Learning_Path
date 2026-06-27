@@ -1,0 +1,217 @@
+{
+  "name": "Email Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gmail-agent",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "96aba8e3-6472-4816-8194-5962f691c217",
+      "name": "Webhook",
+      "webhookId": "2c95e1b6-fbc3-4e18-99b2-33cce460b64f"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$json.body.query}}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a classifier.  Classify the user query into exactly one category.  Categories:  Customer - Product Inquiry - General Support - Sales Question - Billing Inquiry - Feature Request  Admin - Technical Escalation - System Issue - Security Concern - Data Issue - Integration Problem  Return ONLY one word.  Customer  or  Admin"
+            },
+            {
+              "type": "HumanMessagePromptTemplate",
+              "message": "={{$('Webhook').first().json.body.query}}"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        288,
+        0
+      ],
+      "id": "2368ba4a-e4ec-44df-be7a-892a3b4fd6f3",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        288,
+        224
+      ],
+      "id": "35623dc3-23f0-4356-bf9b-57b46841c8f7",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "PwEj3bTch75exsa7",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.escuelajs.co/api/v1/users",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        688,
+        0
+      ],
+      "id": "cacd5b97-7864-40d3-8542-e5860dee643e",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const classification = $('Basic LLM Chain')\n    .first()\n    .json\n    .text\n    .trim()\n    .toLowerCase();\n\nreturn items.filter(item => {\n    return item.json.role.toLowerCase() === classification;\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "90d2b29b-0192-4f28-a2f5-1eb10aba7731",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "fromEmail": "preetamtony10@gmail.com",
+        "toEmail": "nexbus4u@gmail.com",
+        "subject": "New Support Request",
+        "emailFormat": "text",
+        "text": "=Hello,\n\nA new support request has been received.\n\n------------------------------------\nQuery\n------------------------------------\n\n{{$('Webhook').first().json.body.query}}\n\n------------------------------------\nAssigned Role\n------------------------------------\n\n{{$('Basic LLM Chain').first().json.text}}\n\n------------------------------------\nAssigned Email\n------------------------------------\n\n{{$json.email}}\n\nRegards,\nSmart Gmail Agent",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1232,
+        0
+      ],
+      "id": "ba26a84e-db11-493a-a898-431b7486dcb4",
+      "name": "Send an Email",
+      "webhookId": "9891723c-ae15-4942-97f6-f4b4831fec2e",
+      "credentials": {
+        "smtp": {
+          "id": "APkk6ZSgUmKQTdzf",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n \"status\":\"success\",\n \"message\":\"Email sent.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1440,
+        0
+      ],
+      "id": "22257167-1e5d-44a3-9c57-bd1ecb6903bd",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d7ac47d3-ea98-4201-9760-5fa8d4de6c59",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d5bab1378186e42a7649de7d105988f58e3e090ef58c7ea3fc91bd354c48ecef"
+  },
+  "nodeGroups": [],
+  "id": "0geME0Uez859wYft",
+  "tags": []
+}
