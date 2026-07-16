@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presidio Multi-Agent Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Highlight.js for Markdown rendering support -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo"></div>
+                <h2>Presidio Support</h2>
+            </div>
+            <nav>
+                <div class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span>Support Chat</span>
+                </div>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div class="user-details">
+                    <span class="user-name">Employee User</span>
+                    <span class="user-role">Presidio Staff</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="header-content">
+                    <h1>AI Support Assistant</h1>
+                    <p>Powered by LangGraph Multi-Agent Architecture (IT & Finance)</p>
+                </div>
+            </header>
+
+            <div class="chat-history" id="chat-history">
+                <!-- Initial Welcome Message -->
+                <div class="message system-message">
+                    <div class="message-bubble">
+                        <div class="agent-name">Support Supervisor</div>
+                        Hello! I am the automated support supervisor. Are you facing an IT issue or a Finance query? Ask me anything and I will route you to the correct specialist!
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chat-form" class="input-form">
+                    <input type="text" id="user-input" placeholder="e.g. How do I request a new laptop?" required autocomplete="off">
+                    <button type="submit" id="send-button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

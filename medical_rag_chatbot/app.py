@@ -122,31 +122,39 @@ def initialize_rag_chain():
     return None, llm
 
 def fetch_multi_source_context(query, retrievers):
-    """Fetches context from PubMed, Arxiv, and Wikipedia."""
-    context_docs = []
-    sources_info = []
+    """Fetches context from PubMed, Arxiv, and Wikipedia with timeout handling."""
+    import concurrent.futures
     
-    # 1. Try PubMed
-    try:
-        pubmed_docs = retrievers["pubmed"].get_relevant_documents(query)
-        context_docs.extend(pubmed_docs)
-    except Exception:
-        pass
+    def fetch_with_timeout(func, *args, timeout_seconds=10):
+        """Execute function with timeout using thread pool."""
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+            future = executor.submit(func, *args)
+            try:
+                return future.result(timeout=timeout_seconds)
+            except concurrent.futures.TimeoutError:
+                print(f"Operation timed out after {timeout_seconds} seconds")
+                return None
+            except Exception as e:
+                print(f"Error: {e}")
+                return None
+    
+    context_docs = []
+    
+    # 1. Try PubMed with timeout
+    pubmed_result = fetch_with_timeout(retrievers["pubmed"].get_relevant_documents, query, timeout_seconds=10)
+    if pubmed_result:
+        context_docs.extend(pubmed_result)
         
-    # 2. Try Arxiv
-    try:
-        arxiv_docs = retrievers["arxiv"].get_relevant_documents(query)
-        context_docs.extend(arxiv_docs)
-    except Exception:
-        pass
+    # 2. Try Arxiv with timeout
+    arxiv_result = fetch_with_timeout(retrievers["arxiv"].get_relevant_documents, query, timeout_seconds=10)
+    if arxiv_result:
+        context_docs.extend(arxiv_result)
         
-    # 3. Try Wikipedia (as a string, so we wrap it)
-    try:
-        wiki_text = retrievers["wiki"].run(query)
+    # 3. Try Wikipedia with timeout
+    wiki_result = fetch_with_timeout(retrievers["wiki"].run, query, timeout_seconds=10)
+    if wiki_result:
         from langchain_core.documents import Document
-        context_docs.append(Document(page_content=wiki_text, metadata={"Title": "Wikipedia Summary", "Source": "Wikipedia"}))
-    except Exception:
-        pass
+        context_docs.append(Document(page_content=wiki_result, metadata={"Title": "Wikipedia Summary", "Source": "Wikipedia"}))
         
     return context_docs
 

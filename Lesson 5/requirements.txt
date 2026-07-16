@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+langgraph
+langchain_groq
+langchain_community
+langchain_core
+python-dotenv
+duckduckgo-search

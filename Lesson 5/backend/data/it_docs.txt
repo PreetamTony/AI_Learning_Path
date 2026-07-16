@@ -1,0 +1,24 @@
+# IT Department Documentation
+
+## VPN Setup
+To set up the corporate VPN:
+1. Download the AnyConnect VPN client from the internal portal.
+2. Install the client and restart your computer.
+3. Open the client and connect to `vpn.company.internal`.
+4. Use your active directory credentials and approve the MFA prompt on your phone.
+
+## Approved Software
+The following software is pre-approved for installation on company laptops:
+- Microsoft Office 365
+- Visual Studio Code
+- Docker Desktop
+- Slack
+- Zoom
+Any other software requires submitting an IT ticket for manager approval.
+
+## Laptop Requests
+To request a new laptop (due to damage or hardware refresh):
+1. Navigate to the IT Hardware Portal.
+2. Select "New Hardware Request".
+3. Provide a justification and choose between the standard developer tier (MacBook Pro M3) or standard business tier (ThinkPad T14).
+4. Wait for manager approval. Delivery typically takes 3-5 business days.

@@ -1,0 +1,19 @@
+# Finance Department Documentation
+
+## Filing a Reimbursement
+To file an expense reimbursement:
+1. Log into the Workday Finance portal.
+2. Go to "Expenses" -> "Create Expense Report".
+3. Upload clear pictures or PDFs of your receipts.
+4. Ensure the total matches the receipt amount and select the correct expense category.
+5. Submit for approval. Reimbursements are paid out in the next payroll cycle after approval.
+
+## Budget Reports
+Budget reports are generated on the 5th of every month for the preceding month.
+- To find last month's budget report, navigate to the Finance Shared Drive: `G:\Finance\Monthly Budgets\2024`.
+- If you need department-specific breakdowns, contact your department head as they receive specialized dashboards via Tableau.
+
+## Payroll Schedule
+- Employees are paid semi-monthly on the 15th and the last day of the month.
+- If a payday falls on a weekend or bank holiday, payroll is processed on the preceding business day.
+- Payroll cut-off for timesheet submissions or changes is 3 business days prior to the payday.
